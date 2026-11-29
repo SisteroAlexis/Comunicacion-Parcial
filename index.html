@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Portal de Estudio: Comunicaciones de Redes | Parcial Técnico</title>
-  <meta name="description" content="Plataforma de estudio pedagógica interactiva para el parcial de Comunicaciones de Redes. Creado por tu Maestro y Diseñador Web con Flashcards, Guía Completa, Simulador de Examen y Diagrama de Smith interactivo.">
+  <meta name="description" content="Plataforma de estudio pedagógica interactiva para el parcial de Comunicaciones de Redes. Creado por tu Maestro y Diseñador Web con Flashcards, Guía Completa, Simulador de Examen, Carta de Smith y Ejercicios Prácticos.">
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,7 @@
         </div>
       </div>
 
-      <!-- BOTONES DE NAVEGACIÓN ENTRE MODOS DE ESTUDIO -->
+      <!-- BOTONES DE NAVEGACIÓN ENTRE MODOS DE ESTUDIO (6 PESTAÑAS) -->
       <nav class="study-nav">
         <button class="nav-pill active" data-tab="guia">
           <span class="icon">📖</span> 1. Guía de Estudio
@@ -61,6 +61,9 @@
         <button class="nav-pill" data-tab="cheatsheet">
           <span class="icon">⚡</span> 5. Fórmulas Clave
         </button>
+        <button class="nav-pill" data-tab="practicos">
+          <span class="icon">📋</span> 6. Ejercicios Prácticos
+        </button>
       </nav>
     </div>
   </header>
@@ -73,7 +76,7 @@
         <div class="teacher-card-body">
           <h3>Consejo del Maestro para tu Parcial</h3>
           <p>
-            <em>"Alumno, para este examen no basta con memorizar fórmulas. La clave de un técnico de redes es <strong>entender los fenómenos</strong>: comprender por qué una onda refleja cuando la impedancia no coincide (igual que un pulso en una soga atada a la pared), por qué en Smith el centro representa la perfección, cómo Claude Shannon demostró que la sorpresa es información y cómo una red celular te cambia de celda en milisegundos sin cortar tu llamada. He estructurado tus 7 módulos y las fotos de tus apuntes en esta plataforma para que estudies a tu propio ritmo."</em>
+            <em>"Alumno, para este examen no basta con memorizar fórmulas. La clave de un técnico de redes es <strong>entender los fenómenos</strong>: comprender por qué una onda refleja cuando la impedancia no coincide (igual que un pulso en una soga atada a la pared), por qué en Smith el centro representa la perfección, cómo Claude Shannon demostró que la sorpresa es información y cómo una red celular te cambia de celda en milisegundos sin cortar tu llamada. He estructurado tus 7 módulos, tus ejercicios prácticos resueltos paso a paso y un simulador con más de 50 preguntas para que llegues seguro al examen."</em>
           </p>
           <div class="teacher-signature">
             <span>— Tu Profesor y Diseñador Web</span>
@@ -161,7 +164,7 @@
           <div class="flashcard-inner" id="flashcardBox">
             <!-- CARA ANVERSO (PREGUNTA) -->
             <div class="flashcard-face flashcard-front">
-              <div class="card-corner-hint">Haz clic o presiona espacio para voltear 🔄</div>
+              <div class="card-corner-hint">Toca o presiona espacio para voltear 🔄</div>
               <span class="card-question-number" id="fcFrontNum">Pregunta 1</span>
               <h3 class="card-question-text" id="fcFrontText">Cargando pregunta...</h3>
               <div class="card-action-hint">👆 Toca para ver la respuesta</div>
@@ -199,17 +202,17 @@
     </section>
 
     <!-- =========================================================================
-         PESTAÑA 3: SIMULADOR DE EXAMEN PARCIAL
+         PESTAÑA 3: SIMULADOR DE EXAMEN PARCIAL (CON 50+ PREGUNTAS DISPONIBLES)
          ========================================================================= -->
     <section id="pane-quiz" class="study-pane">
       <div class="pane-header">
         <div>
-          <span class="kicker">Evaluación Formativa</span>
+          <span class="kicker">Evaluación Formativa & Banco Ampliado</span>
           <h2>Simulador de Parcial Técnico</h2>
-          <p>Ponte a prueba con preguntas reales con justificación. Al finalizar obtendrás tu nota sobre 10 y diagnóstico por tema.</p>
+          <p>Ponte a prueba con más de 50 preguntas aleatorias de todos los temas. Al finalizar obtendrás tu nota sobre 10 y diagnóstico detallado.</p>
         </div>
         <div class="quiz-controls-top">
-          <button id="btnStartQuiz" class="btn btn-primary">Nuevo Intento de Examen (10 Preguntas)</button>
+          <button id="btnStartQuiz" class="btn btn-primary">Nuevo Examen Aleatorio (10 Preguntas)</button>
         </div>
       </div>
 
@@ -219,9 +222,10 @@
           <div class="quiz-big-icon">🎯</div>
           <h3>¿Listo para medir tus conocimientos?</h3>
           <p>
-            Este simulador selecciona 10 preguntas aleatorias de los 7 módulos del parcial (Leyes eléctricas, física ondulatoria, adaptaciones de RF, Smith, Shannon y redes celulares).
+            Este simulador selecciona 10 preguntas aleatorias de un <strong>banco de más de 50 preguntas técnicas</strong> sobre leyes eléctricas, física ondulatoria, adaptaciones de RF, Diagrama de Smith, Teoría de Shannon y redes celulares. ¡Cada intento es diferente!
           </p>
           <ul class="quiz-rules-list">
+            <li>✔️ Banco renovado de 50+ preguntas para cero repetición.</li>
             <li>✔️ 10 preguntas con 4 opciones cada una.</li>
             <li>✔️ Justificación inmediata para aprender del error.</li>
             <li>✔️ Calificación final con reporte de temas a reforzar.</li>
@@ -266,7 +270,7 @@
           </div>
           <p id="quizResultFeedback">Comentario pedagógico del profesor...</p>
           <div class="results-actions">
-            <button id="btnRestartQuiz" class="btn btn-primary">Intentar Otro Examen</button>
+            <button id="btnRestartQuiz" class="btn btn-primary">Intentar Otro Examen (Preguntas Nuevas)</button>
             <button class="btn btn-secondary" onclick="document.querySelector('[data-tab=\'guia\']').click()">Revisar Temario en Guía</button>
           </div>
         </div>
@@ -360,38 +364,25 @@
               <line x1="-1" y1="0" x2="1" y2="0" stroke="#0284c7" stroke-width="0.015"/>
 
               <!-- Círculos de resistencia constante r -->
-              <!-- r = 0 (el exterior ya está) -->
-              <!-- r = 0.2: cx = 0.2/(1+0.2)=0.166, r = 1/(1+0.2)=0.833 -->
               <circle cx="0.167" cy="0" r="0.833" fill="none" stroke="#cbd5e1" stroke-width="0.008"/>
-              <!-- r = 0.5: cx = 0.5/1.5=0.333, r = 1/1.5=0.667 -->
               <circle cx="0.333" cy="0" r="0.667" fill="none" stroke="#94a3b8" stroke-width="0.009"/>
-              <!-- r = 1 (Pasa por el centro): cx = 1/2 = 0.5, r = 0.5 -->
               <circle cx="0.5" cy="0" r="0.5" fill="none" stroke="#0284c7" stroke-width="0.012"/>
-              <!-- r = 2: cx = 2/3 = 0.667, r = 1/3 = 0.333 -->
               <circle cx="0.667" cy="0" r="0.333" fill="none" stroke="#cbd5e1" stroke-width="0.008"/>
-              <!-- r = 5: cx = 5/6 = 0.833, r = 1/6 = 0.167 -->
               <circle cx="0.833" cy="0" r="0.167" fill="none" stroke="#e2e8f0" stroke-width="0.007"/>
 
               <!-- Arcos de reactancia constante x -->
-              <!-- x = +0.5 (inductivo superior): cx = 1, cy = 1/0.5 = 2, r = 2 -->
               <circle cx="1" cy="2" r="2" fill="none" stroke="#10b981" stroke-width="0.009" stroke-dasharray="0.02 0.01"/>
-              <!-- x = -0.5 (capacitivo inferior): cx = 1, cy = -2, r = 2 -->
               <circle cx="1" cy="-2" r="2" fill="none" stroke="#f59e0b" stroke-width="0.009" stroke-dasharray="0.02 0.01"/>
-              <!-- x = +1 (inductivo): cx = 1, cy = 1, r = 1 -->
               <circle cx="1" cy="1" r="1" fill="none" stroke="#10b981" stroke-width="0.009"/>
-              <!-- x = -1 (capacitivo): cx = 1, cy = -1, r = 1 -->
               <circle cx="1" cy="-1" r="1" fill="none" stroke="#f59e0b" stroke-width="0.009"/>
 
               <!-- Puntos notables -->
-              <!-- Centro (Adaptación perfecta 1+j0) -->
               <circle cx="0" cy="0" r="0.03" fill="#0284c7"/>
               <text x="0.04" y="-0.04" font-size="0.07" fill="#0369a1" font-weight="bold">Centro: z=1 (Ideal)</text>
 
-              <!-- Cortocircuito (z = 0) -->
               <circle cx="-1" cy="0" r="0.03" fill="#ef4444"/>
               <text x="-0.95" y="0.1" font-size="0.06" fill="#ef4444" font-weight="bold">Cortocircuito (z=0)</text>
 
-              <!-- Circuito abierto (z = inf) -->
               <circle cx="1" cy="0" r="0.03" fill="#ef4444"/>
               <text x="0.65" y="0.1" font-size="0.06" fill="#ef4444" font-weight="bold">C. Abierto (z=∞)</text>
 
@@ -498,6 +489,73 @@
             <div class="formula-box">
               <code>MSISDN vs IMSI vs IMEI</code>
               <p><strong>Línea (MSISDN):</strong> N° de teléfono público. <strong>IMSI:</strong> Identidad del suscriptor en la SIM. <strong>IMEI:</strong> Serial del equipo de fábrica.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PESTAÑA 6: EJERCICIOS PRÁCTICOS & RESOLUCIÓN PASO A PASO (NUEVA SECCIÓN)
+         ========================================================================= -->
+    <section id="pane-practicos" class="study-pane">
+      <div class="pane-header">
+        <div>
+          <span class="kicker">Taller de Resolución Numérica</span>
+          <h2>Ejercicios Prácticos de Parcial</h2>
+          <p>Práctica con los ejercicios de la guía oficial de ROE/Reflexión y 5 problemas adicionales desarrollados por el maestro. Resuelve por tu cuenta primero y luego comprueba la respuesta.</p>
+        </div>
+        <div class="practicos-nav-stepper">
+          <span id="practicosCounter" class="badge-cat">Ejercicio 1 de 9</span>
+        </div>
+      </div>
+
+      <!-- WORKSPACE DEL EJERCICIO INDIVIDUAL (UNO A LA VEZ) -->
+      <div class="practico-card-container">
+        <!-- BARRA DE ACCESO RÁPIDO A CADA EJERCICIO -->
+        <div class="practicos-pagination-bar" id="practicosPillsBar">
+          <!-- Botones 1..9 generados por JS -->
+        </div>
+
+        <div class="practico-main-card card-clean">
+          <div class="practico-header-meta">
+            <span id="practicoTopicBadge" class="badge-cat">ROE & Pérdida de Retorno</span>
+            <span id="practicoSourceBadge" class="practico-source-badge">Guía Oficial de Cátedra</span>
+          </div>
+
+          <h3 id="practicoTitle" class="practico-title">Cargando ejercicio...</h3>
+
+          <!-- ENUNCIADO CLARO CON DATOS -->
+          <div class="practico-statement-box">
+            <div class="statement-lead-icon">📝</div>
+            <div id="practicoStatement" class="statement-content">
+              Cargando enunciado...
+            </div>
+          </div>
+
+          <!-- CONTROLES DE NAVEGACIÓN Y TOGGLE DE RESPUESTA -->
+          <div class="practico-actions-bar">
+            <button id="btnPrevPractico" class="btn btn-secondary">⬅️ Anterior</button>
+            <button id="btnToggleSolution" class="btn btn-primary">
+              <span id="btnSolutionIcon">👁️</span> <span id="btnSolutionText">Ver Solución Paso a Paso</span>
+            </button>
+            <button id="btnNextPractico" class="btn btn-secondary">Siguiente ➡️</button>
+          </div>
+
+          <!-- ZONA DE SOLUCIÓN PASO A PASO (INICIALMENTE OCULTA) -->
+          <div id="practicoSolutionBox" class="practico-solution-drawer" style="display: none;">
+            <div class="solution-header">
+              <span class="solution-badge">📋 Solucionario Desarrollado Paso a Paso</span>
+            </div>
+            <div id="practicoSolutionSteps" class="solution-steps-body">
+              <!-- Pasos matemáticos renderizados dinámicamente -->
+            </div>
+            <div id="practicoTeacherAdvice" class="teacher-callout">
+              <span class="teacher-callout-icon">👨‍🏫</span>
+              <div class="teacher-callout-content">
+                <strong>Criterio de Evaluación del Docente:</strong>
+                <span id="practicoAdviceText">Consejo pedagógico...</span>
+              </div>
             </div>
           </div>
         </div>

@@ -1,7 +1,8 @@
 /**
  * PORTAL DE ESTUDIO: COMUNICACIONES DE REDES
  * Plataforma interactiva diseñada para la preparación óptima del examen parcial.
- * Contiene los 7 módulos desglosados, Flashcards, Simulador de Parcial y Carta de Smith interactiva.
+ * Contiene los 7 módulos desglosados, Flashcards, Simulador de Parcial (50+ preguntas),
+ * Carta de Smith interactiva y Taller de 9 Ejercicios Prácticos con Solucionario Paso a Paso.
  */
 
 // =============================================================================
@@ -564,9 +565,339 @@ const STUDY_MODULES = [
 ];
 
 // =============================================================================
-// BANCO DE PREGUNTAS DEL SIMULADOR DE EXAMEN (QUIZ)
+// TALLER DE 9 EJERCICIOS PRÁCTICOS DE PARCIAL (4 DEL PDF + 5 ADICIONALES)
+// =============================================================================
+const PRACTICAL_EXERCISES = [
+  {
+    id: 1,
+    title: "Ejercicio 1 · Cálculo Completo desde Impedancias (Z₀ y ZL)",
+    topic: "ROE, VSWR & Reflexión",
+    source: "Guía Oficial de Cátedra (PDF Pág. 1)",
+    statement: `Se tiene un transmisor conectado a una línea de transmisión con una impedancia característica <strong>Z₀ = 50 Ω</strong>. La línea finaliza en una antena cuya impedancia medida es <strong>ZL = 100 Ω</strong> puramente resistiva.<br><br>
+    <strong>Consignas a resolver:</strong>
+    <ol>
+      <li>Calcule el coeficiente de reflexión (|Γ|).</li>
+      <li>Determine la ROE (VSWR) presente en la línea de transmisión.</li>
+      <li>Calcule la Pérdida de Retorno (RL) expresada en decibeles (dB).</li>
+      <li>Determine el porcentaje de potencia reflejada hacia el generador.</li>
+      <li>Si el transmisor inyecta una potencia incidente de <strong>100 W</strong>, ¿cuántos Watts se pierden en la reflexión y cuántos se entregan efectivamente a la antena?</li>
+    </ol>`,
+    steps: [
+      {
+        title: "Paso 1: Cálculo del Coeficiente de Reflexión (Γ)",
+        math: "Γ = (ZL - Z₀) / (ZL + Z₀) = (100 - 50) / (100 + 50) = 50 / 150 = 1/3 ≈ 0.333",
+        explanation: "Al ser ambas impedancias puramente resistivas (sin parte imaginaria j), el resultado es un número real positivo puro."
+      },
+      {
+        title: "Paso 2: Relación de Onda Estacionaria (VSWR / ROE)",
+        math: "VSWR = (1 + |Γ|) / (1 - |Γ|) = (1 + 0.333) / (1 - 0.333) = 1.333 / 0.667 = 2.00 : 1",
+        explanation: "La ROE resultante es exactamente 2.0:1 (el voltaje máximo en la línea duplica al voltaje mínimo)."
+      },
+      {
+        title: "Paso 3: Pérdida de Retorno (Return Loss en dB)",
+        math: "RL(dB) = -20 · log₁₀(|Γ|) = -20 · log₁₀(0.333) = -20 · (-0.4771) ≈ 9.54 dB",
+        explanation: "La onda reflejada se encuentra 9.54 dB por debajo de la onda transmitida hacia adelante."
+      },
+      {
+        title: "Paso 4: Porcentaje de Potencia Reflejada (% Prefl)",
+        math: "Prefl(%) = |Γ|² · 100 = (0.333)² · 100 = 0.1111 · 100 ≈ 11.11%",
+        explanation: "Aproximadamente el 11.11% de la potencia electromagnética no entra a la antena y regresa por la línea."
+      },
+      {
+        title: "Paso 5: Balance de Potencia en Watts (Pincidente = 100 W)",
+        math: "• Prefl(W) = Pincidente · |Γ|² = 100 W · 0.1111 = 11.11 Watts\n• Pentregada = Pincidente - Prefl = 100 W - 11.11 W = 88.89 Watts",
+        explanation: "88.89 Watts son irradiados exitosamente al espacio por la antena y 11.11 Watts rebotan hacia el equipo."
+      }
+    ],
+    teacherAdvice: "En el examen recuerda siempre que si ZL > Z0 y no hay reactancia, |Γ| = (ZL - Z0)/(ZL + Z0). Verifica que las potencias sumen exactamente 100 W."
+  },
+  {
+    id: 2,
+    title: "Ejercicio 2 · De Pérdida de Retorno (RL) a ROE y Potencia",
+    topic: "Mediciones con VNA & Retorno",
+    source: "Guía Oficial de Cátedra (PDF Pág. 2)",
+    statement: `Durante la prueba de un sistema radiante con un Analizador de Redes Vectorial (VNA), se mide una Pérdida de Retorno de <strong>RL = 16 dB</strong> en la frecuencia de operación.<br><br>
+    <strong>Consignas a resolver:</strong>
+    <ol>
+      <li>Calcule el valor absoluto del coeficiente de reflexión (|Γ|).</li>
+      <li>Obtenga el valor de la ROE (VSWR).</li>
+      <li>Calcule el porcentaje de la potencia transmitida que regresa hacia el transmisor.</li>
+      <li>Si la potencia de transmisión es de <strong>40 W</strong>, determine la potencia reflejada en Watts. ¿El valor obtenido resulta aceptable para operar sin riesgo?</li>
+    </ol>`,
+    steps: [
+      {
+        title: "Paso 1: Despeje del Coeficiente de Reflexión (|Γ|) a partir de RL",
+        math: "|Γ| = 10^(-RL / 20) = 10^(-16 / 20) = 10^(-0.8) ≈ 0.1585",
+        explanation: "Aplicamos la función inversa del logaritmo decimal (base 10). Obtenemos un módulo de reflexión muy bajo (0.1585)."
+      },
+      {
+        title: "Paso 2: Cálculo de la ROE (VSWR)",
+        math: "VSWR = (1 + 0.1585) / (1 - 0.1585) = 1.1585 / 0.8415 ≈ 1.377 : 1 (≈ 1.38 : 1)",
+        explanation: "Una relación de 1.38:1 está muy cerca del ideal 1:1, indicando una línea bien sintonizada."
+      },
+      {
+        title: "Paso 3: Porcentaje de Potencia Reflejada",
+        math: "Prefl(%) = |Γ|² · 100 = (0.1585)² · 100 = 0.0251 · 100 ≈ 2.51%",
+        explanation: "Únicamente el 2.51% de la potencia inyectada sufre reflexión."
+      },
+      {
+        title: "Paso 4: Potencia Reflejada en Watts y Diagnóstico Técnico",
+        math: "• Prefl = 40 W · 0.0251 ≈ 1.004 Watts (≈ 1 W)",
+        explanation: "Conclusión: Con una ROE de 1.38:1 y solo 1 Watt reflejado de 40 W, la instalación está muy por debajo del límite de seguridad típico (1.5:1 a 2.0:1). Es 100% segura y operativa."
+      }
+    ],
+    teacherAdvice: "En el parcial recuerda que RL = 16 dB es una buena cifra. Si fuera menor a 10 dB estaríamos en problemas (ROE > 2:1)."
+  },
+  {
+    id: 3,
+    title: "Ejercicio 3 · De Coeficiente de Reflexión a Impedancia de Carga",
+    topic: "Despeje Algebraico de ZL",
+    source: "Guía Oficial de Cátedra (PDF Pág. 2)",
+    statement: `Un sensor direccional instalado en una estación base detecta un coeficiente de reflexión con un módulo de <strong>|Γ| = 0.15</strong> en la línea de RF.<br><br>
+    <strong>Consignas a resolver:</strong>
+    <ol>
+      <li>Calcule la VSWR resultante en la línea.</li>
+      <li>Determine la Pérdida de Retorno (RL) en dB.</li>
+      <li>Si el sistema está diseñado con una línea coaxial <strong>Z₀ = 50 Ω</strong> y se sabe que la carga es puramente resistiva y mayor que Z₀ (<strong>ZL > Z₀</strong>), ¿cuál es el valor exacto de la impedancia de carga ZL?</li>
+    </ol>`,
+    steps: [
+      {
+        title: "Paso 1: Cálculo de la VSWR",
+        math: "VSWR = (1 + 0.15) / (1 - 0.15) = 1.15 / 0.85 ≈ 1.353 : 1",
+        explanation: "La onda estacionaria es de 1.353:1."
+      },
+      {
+        title: "Paso 2: Cálculo de la Pérdida de Retorno (RL)",
+        math: "RL = -20 · log₁₀(0.15) = -20 · (-0.8239) ≈ 16.48 dB",
+        explanation: "Un RL de 16.48 dB confirma que la antena absorbe casi toda la señal incidente."
+      },
+      {
+        title: "Paso 3: Despeje de ZL a partir de la fórmula de Γ",
+        math: "Γ = (ZL - Z₀) / (ZL + Z₀) = 0.15\n=> 0.15 · (ZL + 50) = ZL - 50\n=> 0.15 ZL + 7.5 = ZL - 50\n=> 50 + 7.5 = ZL - 0.15 ZL\n=> 57.5 = 0.85 ZL\n=> ZL = 57.5 / 0.85 ≈ 67.65 Ω",
+        explanation: "La impedancia real de la antena es de 67.65 Ohmios (apenas 17.65 Ohmios por encima de los 50 Ohmios nominales)."
+      }
+    ],
+    teacherAdvice: "Atención al despeje: si te hubieran dicho que ZL < Z0, el signo de Γ sería negativo (-0.15). Como te aclararon ZL > Z0, es positivo."
+  },
+  {
+    id: 4,
+    title: "Ejercicio 4 · Diagnóstico de Fallas en Campo con Carga Fantasma",
+    topic: "Procedimiento Técnico de Troubleshooting",
+    source: "Guía Oficial de Cátedra (PDF Pág. 2)",
+    statement: `Un transmisor de VHF de <strong>80 W</strong> está conectado a una antena comercial de 50 Ω a través de un tendido de cable coaxial de 30 metros (Z₀ = 50 Ω). Al realizar la medición de campo, la línea presenta una alarma con <strong>ROE = 2.5:1</strong>.<br><br>
+    <strong>Consignas a resolver:</strong>
+    <ol>
+      <li>Calcule el coeficiente de reflexión (|Γ|) y la potencia reflejada hacia el transmisor en Watts.</li>
+      <li>Si al desconectar la antena y conectar en su lugar una carga artificial patrón (dummy load) de <strong>50 Ω</strong> en el extremo del cable la ROE cae a <strong>1.05:1</strong>, ¿dónde se localiza exactamente la falla (transmisor, cable/conectores o antena)? Justifique su diagnóstico.</li>
+      <li>¿Qué riesgos técnicos enfrenta la etapa final de potencia del transmisor si se continúa operando a 2.5:1?</li>
+    </ol>`,
+    steps: [
+      {
+        title: "Paso 1: Cálculo de |Γ| y Potencia Reflejada en Watts",
+        math: "• |Γ| = (VSWR - 1) / (VSWR + 1) = (2.5 - 1) / (2.5 + 1) = 1.5 / 3.5 ≈ 0.4286\n• Prefl(%) = (0.4286)² · 100 ≈ 18.37%\n• Prefl(Watts) = 80 W · 0.1837 ≈ 14.69 Watts",
+        explanation: "Casi 15 Watts de potencia de radiofrecuencia están rebotando hacia los transistores finales de potencia."
+      },
+      {
+        title: "Paso 2: Diagnóstico con Carga Fantasma (Dummy Load)",
+        math: "Con carga patrón de 50 Ω en punta de cable => ROE = 1.05:1 (Casi ideal)",
+        explanation: "Conclusión categórica: El transmisor, el cable coaxial y los conectores intermedios están sanos y adaptados. La falla se ubica indefectiblemente en la ANTENA (fuera de resonancia, varilla descalibrada, bobina dañada o ingreso de agua/humedad en su conector)."
+      },
+      {
+        title: "Paso 3: Riesgos Técnicos en el Equipo Transmisor",
+        math: "14.69 Watts regresando continuamente al amplificador de potencia (PA):",
+        explanation: "1) Sobrecalentamiento severo de los transistores MOSFET/LDF del módulo final.\n2) Activación de los circuitos automáticos de protección de potencia (ALC/TPD) que reducen la potencia emitida para no quemarse.\n3) Pérdida de alcance del enlace y eventual destrucción por avalancha térmica de los componentes si la protección falla."
+      }
+    ],
+    teacherAdvice: "Este es el método de descarte por excelencia en telecomunicaciones: 'probar el cable con carga fantasma de 50 Ohmios'. Si da bien, cambias la antena."
+  },
+  {
+    id: 5,
+    title: "Ejercicio 5 · Caso Carga Menor que Z₀ (Inversión de Fase de 180°)",
+    topic: "Reflexión con Cargas de Baja Impedancia",
+    source: "Problema Desarrollado por el Maestro",
+    statement: `Una línea de transmisión coaxial de <strong>Z₀ = 50 Ω</strong> alimenta una antena dipolo experimental cuya impedancia medida en bornes es de <strong>ZL = 25 Ω</strong> (puramente resistiva, ZL < Z₀).<br><br>
+    <strong>Consignas a resolver:</strong>
+    <ol>
+      <li>Calcule el Coeficiente de Reflexión (Γ) indicando su magnitud y su fase o signo algebraico.</li>
+      <li>Determine el valor de la ROE (VSWR) y la Pérdida de Retorno (RL) en dB.</li>
+      <li>¿Qué fenómeno físico ocurre con el voltaje en el punto de unión entre la línea y la carga?</li>
+      <li>Compare este resultado con el Ejercicio 1 (donde ZL = 100 Ω) en cuanto a ROE y potencia reflejada.</li>
+    </ol>`,
+    steps: [
+      {
+        title: "Paso 1: Cálculo del Coeficiente de Reflexión con Signo",
+        math: "Γ = (ZL - Z₀) / (ZL + Z₀) = (25 - 50) / (25 + 50) = -25 / 75 = -1/3 ≈ -0.333 = 0.333 ∠ 180°",
+        explanation: "Al ser ZL menor que Z0, el numerador es negativo. Esto significa que la onda reflejada regresa invertida en fase (180° de desfase respecto a la incidente)."
+      },
+      {
+        title: "Paso 2: Cálculo de la ROE y Pérdida de Retorno",
+        math: "• |Γ| = |-0.333| = 0.333\n• VSWR = (1 + 0.333) / (1 - 0.333) = 1.333 / 0.667 = 2.00 : 1\n• RL(dB) = -20 · log₁₀(0.333) ≈ 9.54 dB",
+        explanation: "La ROE siempre toma el módulo positivo |Γ|, por lo que da exactamente 2:1."
+      },
+      {
+        title: "Paso 3: Comportamiento del Voltaje en la Carga",
+        math: "Vtotal = Vincidente + Vreflejada = Vincidente + (-0.333 · Vincidente) = 0.667 · Vincidente",
+        explanation: "Al haber un desfase de 180°, las ondas se restan destructivamente, creando un MÍNIMO de voltaje (nodo de tensión) y un MÁXIMO de corriente justo en la carga."
+      },
+      {
+        title: "Paso 4: Comparación Teórica con ZL = 100 Ω (Ejercicio 1)",
+        math: "Tanto para ZL = 100 Ω (el doble de 50 Ω) como para ZL = 25 Ω (la mitad de 50 Ω), la ROE es idéntica (2:1) y la potencia reflejada es la misma (11.11%).",
+        explanation: "La Carta de Smith refleja esta simetría perfecta: 25 Ω está a la izquierda del centro y 100 Ω a la derecha, pero ambos están a la misma distancia |Γ| = 0.333."
+      }
+    ],
+    teacherAdvice: "Recuerda la regla de oro: Una carga con el doble de impedancia (100 Ω) o con la mitad (25 Ω) genera exactamente la misma ROE (2:1)."
+  },
+  {
+    id: 6,
+    title: "Ejercicio 6 · Carga Compleja en Carta de Smith (ZL = 50 + j50 Ω)",
+    topic: "Normalización, Reactancia y Coordenadas en Smith",
+    source: "Problema Desarrollado por el Maestro",
+    statement: `Una línea de transmisión de <strong>Z₀ = 50 Ω</strong> alimenta una carga con componente inductivo: <strong>ZL = 50 + j50 Ω</strong>.<br><br>
+    <strong>Consignas a resolver:</strong>
+    <ol>
+      <li>Calcule la impedancia normalizada (z = r + jx).</li>
+      <li>Ubique conceptualmente el punto en el Diagrama de Smith (indique círculo de resistencia y arco de reactancia).</li>
+      <li>Calcule analíticamente el Coeficiente de Reflexión complejo (Γ = Γre + jΓim) multiplicando por el complejo conjugado.</li>
+      <li>Obtenga el módulo |Γ| y la ROE resultante.</li>
+    </ol>`,
+    steps: [
+      {
+        title: "Paso 1: Normalización de Impedancia (z = ZL / Z₀)",
+        math: "z = (50 + j50) / 50 = (50/50) + j(50/50) = 1 + j1",
+        explanation: "La resistencia normalizada es r = 1 y la reactancia normalizada es x = +1."
+      },
+      {
+        title: "Paso 2: Ubicación en el Diagrama de Smith",
+        math: "• Círculo de resistencia r = 1 (el círculo grande que pasa exactamente por el centro del diagrama).\n• Arco de reactancia x = +1 (ubicado en la MITAD SUPERIOR por ser inductivo).",
+        explanation: "El punto se ubica en la intersección del círculo r=1 con el arco superior x=1."
+      },
+      {
+        title: "Paso 3: Cálculo Analítico del Coeficiente de Reflexión (Γ)",
+        math: "Γ = (z - 1) / (z + 1) = (1 + j1 - 1) / (1 + j1 + 1) = j1 / (2 + j1)\nMultiplicamos numerador y denominador por el conjugado (2 - j1):\nΓ = [j1 · (2 - j1)] / [(2 + j1)(2 - j1)] = (j2 - j²) / (4 - j²) = (j2 - (-1)) / (4 - (-1))\nΓ = (1 + j2) / 5 = 0.2 + j0.4",
+        explanation: "Obtenemos Γ en forma cartesiana: parte real = +0.2, parte imaginaria = +0.4."
+      },
+      {
+        title: "Paso 4: Módulo de Reflexión |Γ| y ROE",
+        math: "• |Γ| = √(0.2² + 0.4²) = √(0.04 + 0.16) = √0.20 ≈ 0.4472\n• VSWR = (1 + 0.4472) / (1 - 0.4472) = 1.4472 / 0.5528 ≈ 2.62 : 1",
+        explanation: "El coeficiente de reflexión es de 0.447 y la ROE es de 2.62:1. La potencia reflejada es |Γ|² = 0.20 = 20%."
+      }
+    ],
+    teacherAdvice: "En el examen siempre que tengas un número complejo en el denominador (a + jb), multiplica arriba y abajo por su conjugado (a - jb) para que el denominador sea puramente real (a² + b²)."
+  },
+  {
+    id: 7,
+    title: "Ejercicio 7 · Mediciones de Potencia en Telefonía Móvil (dBm y Watts)",
+    topic: "Cálculo de Enlaces y Potencia de Señal Celular",
+    source: "Problema Desarrollado por el Maestro",
+    statement: `Un ingeniero de telecomunicaciones realiza mediciones de cobertura celular con un analizador de espectro y obtiene los siguientes dos registros de potencia de recepción (RSRP):<br>
+    • Punto A (Cerca de la antena): <strong>P_A = -60 dBm</strong><br>
+    • Punto B (Borde de celda / zona rural): <strong>P_B = -90 dBm</strong><br><br>
+    <strong>Consignas a resolver:</strong>
+    <ol>
+      <li>Convierta ambas potencias de dBm a milivatios (mW) y a Watts (W).</li>
+      <li>¿Cuántas veces más potente es la señal en el Punto A comparada con el Punto B?</li>
+      <li>Si el receptor del módem del teléfono requiere un umbral mínimo de sensibilidad de <strong>-105 dBm</strong> para no cortar la conexión de datos, ¿cuál es el margen de desvanecimiento (fading margin) disponible en el Punto B?</li>
+    </ol>`,
+    steps: [
+      {
+        title: "Paso 1: Conversión de dBm a mW mediante la fórmula inversa",
+        math: "Fórmula: P(mW) = 10^(P(dBm) / 10)\n• Punto A (-60 dBm): P_A = 10^(-60/10) = 10^(-6) mW = 0.000001 mW = 1 nW = 10^(-9) Watts\n• Punto B (-90 dBm): P_B = 10^(-90/10) = 10^(-9) mW = 0.000000001 mW = 1 pW = 10^(-12) Watts",
+        explanation: "Las potencias recibidas en telefonía celular son microscópicas: milmillonésimas (nW) o billonésimas de Watt (picoWatts)."
+      },
+      {
+        title: "Paso 2: Relación de Potencias entre Punto A y Punto B",
+        math: "Diferencia en dB: ΔP = P_A(dBm) - P_B(dBm) = -60 - (-90) = +30 dB\nFactor lineal = 10^(30 / 10) = 10³ = 1.000 veces",
+        explanation: "La señal en el Punto A es 1.000 veces más potente en Watts que en el Punto B (cada 10 dB equivale a multiplicar por 10)."
+      },
+      {
+        title: "Paso 3: Margen de Desvanecimiento (Fading Margin)",
+        math: "Margen = P_B(dBm) - Sensibilidad_Mínima(dBm) = -90 dBm - (-105 dBm) = 15 dB",
+        explanation: "El sistema tolera una caída adicional de hasta 15 dB causada por obstáculos o rebotes antes de que se pierda la conexión."
+      }
+    ],
+    teacherAdvice: "Recuerda siempre la regla fácil de dB: +3 dB es el doble, +10 dB es 10 veces, +20 dB es 100 veces, +30 dB es 1.000 veces."
+  },
+  {
+    id: 8,
+    title: "Ejercicio 8 · Teoría de la Información de Shannon (Autoinformación y Entropía)",
+    topic: "Medición Matemática de la Información",
+    source: "Problema Desarrollado por el Maestro",
+    statement: `Una estación meteorológica remota transmite periódicamente hacia la base central uno de cuatro posibles estados climáticos, con las siguientes probabilidades estadísticas ya calculadas:<br>
+    • Estado 1 (Soleado): <strong>P₁ = 0.50 (1/2)</strong><br>
+    • Estado 2 (Nublado): <strong>P₂ = 0.25 (1/4)</strong><br>
+    • Estado 3 (Lluvia ligera): <strong>P₃ = 0.125 (1/8)</strong><br>
+    • Estado 4 (Tormenta eléctrica severa): <strong>P₄ = 0.125 (1/8)</strong><br><br>
+    <strong>Consignas a resolver:</strong>
+    <ol>
+      <li>Calcule la cantidad de autoinformación en bits I(x) para cada uno de los 4 estados climáticos.</li>
+      <li>Explique según Claude Shannon por qué el reporte de 'Tormenta eléctrica' aporta más bits de información que el reporte de 'Soleado'.</li>
+      <li>Calcule la Entropía de la fuente H(X) (el promedio ponderado de información que transmite la estación por mensaje).</li>
+    </ol>`,
+    steps: [
+      {
+        title: "Paso 1: Cálculo de la Autoinformación I(x) = log₂(1 / P) = -log₂ P",
+        math: "• I(Soleado) = log₂(1 / 0.5) = log₂(2) = 1 bit\n• I(Nublado) = log₂(1 / 0.25) = log₂(4) = 2 bits\n• I(Lluvia) = log₂(1 / 0.125) = log₂(8) = 3 bits\n• I(Tormenta) = log₂(1 / 0.125) = log₂(8) = 3 bits",
+        explanation: "Recordar que log₂(2^n) = n bits."
+      },
+      {
+        title: "Paso 2: Justificación Conceptual de Shannon (Sorpresa vs Probabilidad)",
+        math: "P(Tormenta) = 0.125  <<  P(Soleado) = 0.50",
+        explanation: "La información mide la reducción de incertidumbre. Saber que está 'Soleado' era altamente esperable (50% de probabilidad), por lo que aporta poca novedad (solo 1 bit). En cambio, la 'Tormenta eléctrica' es un evento raro e imprevisto (12.5% de probabilidad), generando una gran sorpresa y eliminando mucha más incertidumbre en el receptor (3 bits)."
+      },
+      {
+        title: "Paso 3: Cálculo de la Entropía H(X) = Σ [P_i · I(x_i)]",
+        math: "H(X) = (0.50 · 1 bit) + (0.25 · 2 bits) + (0.125 · 3 bits) + (0.125 · 3 bits)\nH(X) = 0.50 + 0.50 + 0.375 + 0.375 = 1.75 bits / mensaje",
+        explanation: "En promedio, cada reporte emitido por la estación contiene 1.75 bits reales de información útil."
+      }
+    ],
+    teacherAdvice: "En el examen recuerda que la base del logaritmo en teoría de la información es SIEMPRE base 2, porque la unidad fundamental de Shannon es el bit."
+  },
+  {
+    id: 9,
+    title: "Ejercicio 9 · Longitud de Onda, Antenas Celulares y Propagación 4G vs 5G",
+    topic: "Dimensionamiento de Antenas y Bandas Móviles",
+    source: "Problema Desarrollado por el Maestro",
+    statement: `Una empresa de telecomunicaciones despliega dos portadoras de red móvil en una ciudad (asumiendo velocidad de la luz en el aire <strong>c = 3 × 10⁸ m/s</strong>):<br>
+    • Frecuencia 1 (Banda 4G LTE baja): <strong>f₁ = 700 MHz</strong> (700 × 10⁶ Hz)<br>
+    • Frecuencia 2 (Banda 5G New Radio media): <strong>f₂ = 3.5 GHz</strong> (3.5 × 10⁹ Hz)<br><br>
+    <strong>Consignas a resolver:</strong>
+    <ol>
+      <li>Calcule la longitud de onda espacial (λ) para ambas frecuencias.</li>
+      <li>Si las antenas de transmisión utilizan dipolos de media onda (<strong>L = λ / 2</strong>), calcule el tamaño físico en centímetros que debe tener el elemento radiante en 700 MHz y en 3.5 GHz.</li>
+      <li>Explique técnicamente por qué en 3.5 GHz es posible incorporar tecnología <strong>Massive MIMO</strong> (decenas de antenas en un solo panel o dentro de un celular) mientras que en 700 MHz no es viable físicamente.</li>
+      <li>¿Qué ventaja de cobertura ofrece la frecuencia de 700 MHz respecto a 3.5 GHz en penetración de interiores?</li>
+    </ol>`,
+    steps: [
+      {
+        title: "Paso 1: Cálculo de la Longitud de Onda (λ = c / f)",
+        math: "• Para 700 MHz: λ₁ = (3 × 10⁸ m/s) / (700 × 10⁶ Hz) = 300 / 700 ≈ 0.4286 m = 42.86 cm\n• Para 3.5 GHz: λ₂ = (3 × 10⁸ m/s) / (3500 × 10⁶ Hz) = 300 / 3500 ≈ 0.0857 m = 8.57 cm",
+        explanation: "A mayor frecuencia, la longitud de onda se reduce drásticamente (a 3.5 GHz es casi 5 veces más pequeña)."
+      },
+      {
+        title: "Paso 2: Dimensionamiento del Dipolo de Media Onda (L = λ / 2)",
+        math: "• Dipolo en 700 MHz: L₁ = 42.86 cm / 2 = 21.43 cm\n• Dipolo en 3.5 GHz: L₂ = 8.57 cm / 2 = 4.28 cm",
+        explanation: "Un radiador en 700 MHz mide más de 21 cm, mientras que en 3.5 GHz apenas mide 4.3 centímetros."
+      },
+      {
+        title: "Paso 3: Justificación de Massive MIMO en 5G",
+        math: "Espaciamiento de antenas ≈ λ / 2",
+        explanation: "En 3.5 GHz, como cada antena mide apenas 4.3 cm y se separan por unos pocos centímetros, un panel de tamaño estándar puede albergar un arreglo matricial de 64 o 128 antenas independientes (Massive MIMO) para conformación de haces directivos (beamforming). En 700 MHz, 64 antenas requerirían una estructura gigantesca de decenas de metros de ancho, inviable en una torre urbana o un smartphone."
+      },
+      {
+        title: "Paso 4: Ventaja de Cobertura de las Bandas Bajas (700 MHz)",
+        math: "Atenuación en espacio libre (Friis): Pérdida proporcional al cuadrado de la frecuencia (f²)",
+        explanation: "Las ondas de 700 MHz sufren mucha menor atenuación al atravesar muros de concreto, ladrillos y follaje que las de 3.5 GHz, logrando celdas con radios de hasta 15-20 km y excelente cobertura bajo techo (indoor)."
+      }
+    ],
+    teacherAdvice: "En telefonía móvil recuerda el principio sagrado de frecuencias: 'Bajas frecuencias dan gran COBERTURA; altas frecuencias dan gran CAPACIDAD y VELOCIDAD'."
+  }
+];
+
+// =============================================================================
+// BANCO EXPANDIDO DEL SIMULADOR DE EXAMEN (52 PREGUNTAS TÉCNICAS SIN REPETICIÓN)
 // =============================================================================
 const QUIZ_QUESTIONS = [
+  // --- MÓDULO 01: ELECTRICIDAD ---
   {
     category: "01 · Electricidad",
     prompt: "Si la resistencia de un circuito se duplica y la tensión aplicada permanece constante, ¿qué ocurre con la corriente?",
@@ -580,17 +911,215 @@ const QUIZ_QUESTIONS = [
     explanation: "Por la Ley de Ohm, I = V / R. Si R pasa a ser 2R, la nueva corriente es I' = V / (2R) = I / 2. Disminuye exactamente a la mitad."
   },
   {
+    category: "01 · Electricidad",
+    prompt: "En la analogía hidráulica del circuito eléctrico, ¿qué elemento se corresponde con la tensión o voltaje?",
+    options: [
+      "El caudal de agua en litros por segundo.",
+      "La presión que ejerce el agua para circular por la tubería.",
+      "El filtro o estrechamiento que frena el líquido.",
+      "El volumen del tanque de almacenamiento."
+    ],
+    correct: 1,
+    explanation: "La tensión es la fuerza electromotriz que impulsa a los electrones, análoga a la presión del agua."
+  },
+  {
+    category: "01 · Electricidad",
+    prompt: "¿Cuál es la diferencia fundamental en el tiempo entre la Corriente Continua (DC) y la Alterna (AC)?",
+    options: [
+      "DC cambia de polaridad periódicamente y AC siempre mantiene el mismo valor constante.",
+      "DC mantiene siempre la misma polaridad constante, mientras que AC varía cíclicamente invirtiendo su polaridad.",
+      "DC solo se transporta por el aire y AC exclusivamente por cables de cobre.",
+      "No existe diferencia; ambas tienen una frecuencia fija de 50 Hz."
+    ],
+    correct: 1,
+    explanation: "La corriente continua (DC) no varía de signo en el tiempo; la alterna (AC) oscila pasando por valores positivos, cero y negativos."
+  },
+  {
+    category: "01 · Electricidad",
+    prompt: "¿Cuántos Hertzios equivalen exactamente a una señal de 1 GHz?",
+    options: [
+      "1.000 Hz",
+      "1.000.000 Hz",
+      "1.000.000.000 Hz (mil millones de ciclos por segundo)",
+      "100.000.000 Hz"
+    ],
+    correct: 2,
+    explanation: "1 kHz = 10³ Hz; 1 MHz = 10⁶ Hz; 1 GHz = 10⁹ Hz (1.000.000.000 Hz)."
+  },
+  {
+    category: "01 · Electricidad",
+    prompt: "Si la frecuencia de una señal senoidal se triplica, ¿qué le sucede a su período (T)?",
+    options: [
+      "Se triplica también porque son directamente proporcionales.",
+      "Se reduce a la tercera parte (T = 1 / (3f)).",
+      "Permanece idéntico porque el período depende solo de la amplitud.",
+      "Se vuelve nulo."
+    ],
+    correct: 1,
+    explanation: "El período y la frecuencia son inversamente proporcionales: T = 1 / f. A mayor frecuencia, menor tiempo dura cada ciclo."
+  },
+  {
+    category: "01 · Electricidad",
+    prompt: "¿Puede modificarse la amplitud de una señal senoidal sin alterar su frecuencia de oscilación?",
+    options: [
+      "No, cambiar la amplitud siempre altera la frecuencia en la misma proporción.",
+      "Sí, ambas magnitudes son físicamente independientes (principio aplicado en modulación AM).",
+      "Solo en corriente continua pero nunca en radiofrecuencia.",
+      "Solo si la resistencia del medio es nula."
+    ],
+    correct: 1,
+    explanation: "Amplitud (nivel de voltaje o potencia) y frecuencia (ritmo de oscilación) son propiedades ortogonales e independientes."
+  },
+  {
+    category: "01 · Electricidad",
+    prompt: "¿Qué describe un ciclo completo en una onda periódica?",
+    options: [
+      "Únicamente el movimiento desde el equilibrio hasta la cresta máxima.",
+      "El recorrido repetitivo completo que inicia y finaliza en el mismo punto de fase tras pasar por sus extremos.",
+      "El tiempo que tarda en disiparse toda la energía en la carga.",
+      "La distancia geométrica entre el transmisor y el receptor."
+    ],
+    correct: 1,
+    explanation: "Un ciclo es la unidad que se repite periódicamente (cero -> máximo -> cero -> mínimo -> cero)."
+  },
+
+  // --- MÓDULO 02: FÍSICA DE ONDAS ---
+  {
     category: "02 · Física de Ondas",
-    prompt: "¿De qué dependen exclusivamente la velocidad de propagación de un pulso mecánico en una cuerda?",
+    prompt: "Al lanzar una piedra a un estanque de agua quieta, ¿por qué no debe decirse que 'el agua viaja hacia la orilla'?",
+    options: [
+      "Porque el agua se evapora con el impacto de la piedra.",
+      "Porque las ondas mecánicas transportan energía e información, pero NO transportan materia neta.",
+      "Porque la velocidad de fase es siempre imaginaria pura.",
+      "Porque la gravedad impide que las moléculas de agua se muevan en ninguna dirección."
+    ],
+    correct: 1,
+    explanation: "Las moléculas de agua solo oscilan verticalmente arriba y abajo en su lugar. Lo que viaja hacia la orilla es la perturbación energética."
+  },
+  {
+    category: "02 · Física de Ondas",
+    prompt: "¿Cuál es la diferencia geométrica entre una onda transversal y una onda longitudinal?",
+    options: [
+      "La transversal solo viaja en el vacío y la longitudinal en fluidos.",
+      "En la transversal las partículas oscilan perpendicularmente a la propagación; en la longitudinal oscilan en la misma dirección (paralelas).",
+      "La transversal no tiene longitud de onda y la longitudinal sí.",
+      "La longitudinal no transporta energía."
+    ],
+    correct: 1,
+    explanation: "Transversal = oscilación a 90° de la propagación (cuerda, luz). Longitudinal = oscilación a 0° paralela (sonido, compresiones)."
+  },
+  {
+    category: "02 · Física de Ondas",
+    prompt: "¿De qué depende exclusivamente la velocidad de propagación de un pulso en una cuerda elástica?",
     options: [
       "De la fuerza con la que el experimentador sacuda la cuerda.",
       "De la frecuencia de la oscilación y su amplitud máxima.",
-      "De las propiedades físicas del medio: la tensión aplicada y la densidad lineal de masa (v = √(Ft / μ)).",
+      "De las propiedades físicas del medio: la tensión (Ft) y la masa por unidad de longitud (μ), según v = √(Ft / μ).",
       "Del tiempo transcurrido desde que se inició la perturbación."
     ],
     correct: 2,
-    explanation: "La velocidad de una onda mecánica está fijada únicamente por el medio por donde viaja: v = √(Ft / μ). Mover la mano con más fuerza solo cambia la amplitud, no la velocidad."
+    explanation: "La velocidad de una onda mecánica depende únicamente de las propiedades del medio (v = √(Ft / μ)). Sacudir más fuerte solo aumenta la amplitud."
   },
+  {
+    category: "02 · Física de Ondas",
+    prompt: "¿Cuáles son los tres requisitos indispensables para que exista propagación de una onda mecánica?",
+    options: [
+      "Batería, conductor y antena.",
+      "Fuente perturbadora, medio material elástico y fuerzas restauradoras entre partículas.",
+      "Vacío absoluto, fuente luminosa y espejo reflector.",
+      "Transmisor de radio, cable coaxial y receptor superheterodino."
+    ],
+    correct: 1,
+    explanation: "Las ondas mecánicas no viajan en el vacío; requieren fuente, medio elástico continuo y mecanismo físico de enlace intermolecular."
+  },
+  {
+    category: "02 · Física de Ondas",
+    prompt: "¿Qué significa la sigla M.A.S. en física de oscilaciones?",
+    options: [
+      "Mecanismo de Amplificación Señalizada.",
+      "Movimiento Armónico Simple.",
+      "Modulación Analógica Síncrona.",
+      "Medición de Amplitud Superior."
+    ],
+    correct: 1,
+    explanation: "M.A.S.: Movimiento Armónico Simple (movimiento periódico modelado por funciones senoidales sin rozamiento)."
+  },
+  {
+    category: "02 · Física de Ondas",
+    prompt: "En un movimiento armónico, ¿dónde la partícula tiene aceleración máxima y velocidad instantánea nula?",
+    options: [
+      "En el punto de equilibrio (y = 0).",
+      "En los puntos de elongación máxima o amplitud pico (+A y -A).",
+      "A lo largo de toda la trayectoria por igual.",
+      "Nunca; la velocidad siempre es constante."
+    ],
+    correct: 1,
+    explanation: "En los extremos de la oscilación (+A y -A), la partícula se detiene por un instante para invertir el sentido (v = 0) y la fuerza restauradora es máxima."
+  },
+  {
+    category: "02 · Física de Ondas",
+    prompt: "¿En qué se diferencia la velocidad de fase de una onda de la velocidad de partícula del medio?",
+    options: [
+      "La velocidad de fase es constante hacia adelante en el espacio; la velocidad de partícula es variable y oscilatoria en vaivén.",
+      "Son exactamente la misma magnitud física calculada de dos formas distintas.",
+      "La velocidad de partícula viaja a la velocidad de la luz y la de fase es sónica.",
+      "La velocidad de fase mide el voltaje y la de partícula los Ohmios."
+    ],
+    correct: 0,
+    explanation: "La velocidad de fase es la rapidez con la que viaja la cresta de la onda; la velocidad de partícula es la vibración local del medio."
+  },
+
+  // --- MÓDULO 03: REPASO DE RADIOFRECUENCIA ---
+  {
+    category: "03 · Radiofrecuencia",
+    prompt: "¿Cómo se calcula la longitud de onda (λ) de una señal de radio conociendo su frecuencia (f) y su velocidad (c)?",
+    options: [
+      "λ = c · f",
+      "λ = c / f",
+      "λ = f / c",
+      "λ = √(c · f)"
+    ],
+    correct: 1,
+    explanation: "La relación cinemática es c = λ · f, por lo que despejando la longitud de onda obtenemos λ = c / f."
+  },
+  {
+    category: "03 · Radiofrecuencia",
+    prompt: "Para una señal electromagnética de 300 MHz que viaja en el aire (c ≈ 300.000 km/s), ¿cuál es su longitud de onda?",
+    options: [
+      "10 metros.",
+      "1 metro (300.000.000 m/s / 300.000.000 Hz = 1 m).",
+      "0.1 metros.",
+      "100 metros."
+    ],
+    correct: 1,
+    explanation: "λ = (3 × 10⁸ m/s) / (300 × 10⁶ Hz) = 1 metro exacto."
+  },
+  {
+    category: "03 · Radiofrecuencia",
+    prompt: "A medida que la frecuencia de una señal de telecomunicaciones se eleva hacia las microondas, ¿qué ocurre con el tamaño físico de sus antenas resonantes?",
+    options: [
+      "Las antenas deben ser cada vez más gigantescas.",
+      "Las antenas se hacen cada vez más pequeñas debido a la reducción de la longitud de onda (λ = c / f).",
+      "El tamaño de la antena no depende en absoluto de la frecuencia.",
+      "Las antenas dejan de ser conductoras y pasan a ser plásticas."
+    ],
+    correct: 1,
+    explanation: "Como las antenas típicas miden λ/2 o λ/4, a mayor frecuencia menor longitud de onda y más compactas son las antenas."
+  },
+  {
+    category: "03 · Radiofrecuencia",
+    prompt: "¿Por qué en radiofrecuencia se utiliza el concepto de Impedancia (Z) en lugar de simple Resistencia (R)?",
+    options: [
+      "Porque los cables de RF no conducen electrones.",
+      "Porque a altas frecuencias se manifiestan efectos reactivos inductivos y capacitivos (Z = R + jX) que desfasan tensión y corriente.",
+      "Porque la impedancia solo existe en corriente continua.",
+      "Por un mero convenio comercial sin fundamento físico."
+    ],
+    correct: 1,
+    explanation: "En corriente alterna de alta frecuencia intervienen bobinas y capacitores parásitos que introducen reactancia compleja: Z = R + jX."
+  },
+
+  // --- MÓDULO 04: ROE, VSWR Y PÉRDIDA DE RETORNO ---
   {
     category: "04 · ROE y Reflexión",
     prompt: "¿Qué valor de Relación de Onda Estacionaria (ROE / VSWR) indica una adaptación perfecta sin ninguna reflexión de potencia?",
@@ -616,6 +1145,80 @@ const QUIZ_QUESTIONS = [
     explanation: "A diferencia del ROE (donde buscamos el valor más bajo posible), en Return Loss un valor ALTO en decibeles significa que la reflexión es prácticamente nula y la adaptación es excelente."
   },
   {
+    category: "04 · ROE y Reflexión",
+    prompt: "Si una línea coaxial de Z₀ = 50 Ω se conecta a una antena puramente resistiva de ZL = 100 Ω, ¿cuánto vale el coeficiente de reflexión |Γ|?",
+    options: [
+      "|Γ| = 1.0",
+      "|Γ| = 0.333 (1/3)",
+      "|Γ| = 0.5",
+      "|Γ| = 2.0"
+    ],
+    correct: 1,
+    explanation: "|Γ| = |(100 - 50) / (100 + 50)| = 50 / 150 = 1/3 ≈ 0.333."
+  },
+  {
+    category: "04 · ROE y Reflexión",
+    prompt: "En la analogía de la soga para explicar ondas reflejadas, ¿qué representa la pared rígida donde está atada?",
+    options: [
+      "El generador de radiofrecuencia.",
+      "Una carga no adaptada que no puede absorber la energía y la devuelve de rebote.",
+      "El dieléctrico del cable coaxial.",
+      "Un capacitor de desacoplo."
+    ],
+    correct: 1,
+    explanation: "La pared fija no absorbe el pulso y hace que la energía rebote invertida hacia la mano, análogo a una carga desadaptada."
+  },
+  {
+    category: "04 · ROE y Reflexión",
+    prompt: "Si la potencia reflejada en una línea es del 25% (|Γ| = 0.5), ¿cuánto vale la ROE resultante?",
+    options: [
+      "ROE = 1.5 : 1",
+      "ROE = 3.0 : 1 ((1 + 0.5) / (1 - 0.5) = 1.5 / 0.5 = 3)",
+      "ROE = 2.0 : 1",
+      "ROE = 0.5 : 1"
+    ],
+    correct: 1,
+    explanation: "VSWR = (1 + |Γ|) / (1 - |Γ|) = (1 + 0.5) / (1 - 0.5) = 1.5 / 0.5 = 3.0:1."
+  },
+  {
+    category: "04 · ROE y Reflexión",
+    prompt: "¿Cuál es el principal peligro técnico de operar un transmisor de alta potencia con una ROE superior a 3:1?",
+    options: [
+      "Que el cable se vuelva superconductor.",
+      "Que la potencia reflejada sobrecaliente y destruya los transistores finales de potencia del amplificador.",
+      "Que la señal cambie su modulación de FM a AM espontáneamente.",
+      "Que aumente la velocidad de la luz en la antena."
+    ],
+    correct: 1,
+    explanation: "La energía que rebota regresa al módulo de salida, disipándose como calor extremo en los transistores finales hasta quemarlos."
+  },
+  {
+    category: "04 · ROE y Reflexión",
+    prompt: "Al diagnosticar una instalación con ROE alta, se conecta una carga fantasma de 50 Ω en el extremo del cable y la ROE baja a 1.05:1. ¿Dónde radica el problema?",
+    options: [
+      "En el transmisor.",
+      "En el cable coaxial.",
+      "En la antena (está desajustada, dañada o con agua).",
+      "En la fuente de alimentación."
+    ],
+    correct: 2,
+    explanation: "Si con carga fantasma de 50 Ω la ROE es perfecta, el cable y conectores están sanos. La falla está en la antena."
+  },
+  {
+    category: "04 · ROE y Reflexión",
+    prompt: "¿Cómo se calcula el porcentaje de potencia reflejada a partir del módulo del coeficiente de reflexión |Γ|?",
+    options: [
+      "Prefl(%) = |Γ| · 100",
+      "Prefl(%) = |Γ|² · 100",
+      "Prefl(%) = (1 / |Γ|) · 100",
+      "Prefl(%) = 20 · log₁₀(|Γ|)"
+    ],
+    correct: 1,
+    explanation: "La potencia es proporcional al cuadrado del voltaje: Prefl(%) = |Γ|² · 100%."
+  },
+
+  // --- MÓDULO 05: DIAGRAMA DE SMITH ---
+  {
     category: "05 · Diagrama de Smith",
     prompt: "En el Diagrama de Smith, ¿qué representa el punto central del círculo (0, 0)?",
     options: [
@@ -639,6 +1242,68 @@ const QUIZ_QUESTIONS = [
     correct: 1,
     explanation: "La mitad superior del Diagrama de Smith corresponde a reactancias positivas (+jx), es decir, comportamiento inductivo."
   },
+  {
+    category: "05 · Diagrama de Smith",
+    prompt: "En el Diagrama de Smith, ¿qué representa el extremo derecho del eje horizontal (+1, 0)?",
+    options: [
+      "Circuito Abierto (ZL = ∞, |Γ| = 1).",
+      "Cortocircuito (ZL = 0, |Γ| = 1).",
+      "Adaptación óptima de 50 Ω.",
+      "Resonancia paralela pura de 1 Ω."
+    ],
+    correct: 0,
+    explanation: "El borde derecho representa resistencia infinita: circuito abierto."
+  },
+  {
+    category: "05 · Diagrama de Smith",
+    prompt: "En el Diagrama de Smith, ¿qué representa el extremo izquierdo del eje horizontal (-1, 0)?",
+    options: [
+      "Circuito Abierto (ZL = ∞).",
+      "Cortocircuito (ZL = 0 Ω, r = 0, |Γ| = 1).",
+      "El punto de máxima disipación de calor.",
+      "El polo norte capacitivo."
+    ],
+    correct: 1,
+    explanation: "El borde izquierdo representa resistencia nula: cortocircuito."
+  },
+  {
+    category: "05 · Diagrama de Smith",
+    prompt: "Para una línea de Z₀ = 50 Ω y una carga ZL = 50 + j25 Ω, ¿cuál es su impedancia normalizada (z)?",
+    options: [
+      "z = 50 + j25",
+      "z = 1.0 + j0.5 (z = ZL / Z0 = 50/50 + j 25/50)",
+      "z = 2.0 + j1.0",
+      "z = 0.5 + j1.0"
+    ],
+    correct: 1,
+    explanation: "z = ZL / Z0 = (50 + j25) / 50 = 1 + j0.5."
+  },
+  {
+    category: "05 · Diagrama de Smith",
+    prompt: "¿Qué propiedad geométrica tienen los círculos de resistencia constante en la Carta de Smith?",
+    options: [
+      "Todos están centrados en el origen (0,0).",
+      "Todos sus centros descansan en el eje horizontal y son tangentes al punto de circuito abierto (1,0).",
+      "Son concéntricos con el círculo exterior.",
+      "Cruzan perpendicularmente al eje imaginario en el infinito."
+    ],
+    correct: 1,
+    explanation: "Todos los círculos de r constante pasan tangencialmente por el punto de circuito abierto en el extremo derecho."
+  },
+  {
+    category: "05 · Diagrama de Smith",
+    prompt: "¿Qué instrumento moderno de laboratorio dibuja directamente la traza de impedancia sobre una Carta de Smith en pantalla?",
+    options: [
+      "Un osciloscopio analógico.",
+      "Un Analizador de Redes Vectoriales (VNA - Vector Network Analyzer).",
+      "Un multímetro digital RMS.",
+      "Un frecuencímetro de banco."
+    ],
+    correct: 1,
+    explanation: "El VNA mide el vector complejo de reflexión Γ y traza la curva de impedancia en la Carta de Smith a lo largo de la banda de frecuencias."
+  },
+
+  // --- MÓDULO 06: TEORÍA DE LA INFORMACIÓN (SHANNON) ---
   {
     category: "06 · Teoría de la Información",
     prompt: "Según Claude Shannon, si un evento meteorológico tiene una probabilidad P = 1 (evento 100% seguro), ¿cuánta información aporta su confirmación?",
@@ -664,16 +1329,102 @@ const QUIZ_QUESTIONS = [
     explanation: "Un dato como '140 km/h' no dice nada por sí solo. Al agregarle contexto ('vehículo en avenida con límite de 60 km/h') se convierte en información procesable."
   },
   {
+    category: "06 · Teoría de la Información",
+    prompt: "Si la probabilidad de que una moneda caiga en 'cara' es P = 1/2, ¿cuántos bits de autoinformación genera ese resultado?",
+    options: [
+      "0.5 bits.",
+      "1 bit (log₂(1 / (1/2)) = log₂(2) = 1 bit).",
+      "2 bits.",
+      "0 bits."
+    ],
+    correct: 1,
+    explanation: "I = log₂(1 / P) = log₂(2) = 1 bit de información."
+  },
+  {
+    category: "06 · Teoría de la Información",
+    prompt: "¿Cuál es el orden ascendente correcto de la pirámide del conocimiento?",
+    options: [
+      "Información -> Dato -> Sabiduría -> Conocimiento",
+      "Dato -> Información -> Conocimiento -> Sabiduría",
+      "Conocimiento -> Dato -> Información -> Sabiduría",
+      "Dato -> Sabiduría -> Información -> Conocimiento"
+    ],
+    correct: 1,
+    explanation: "Jerarquía DIKW: Data (Dato) -> Information (Información) -> Knowledge (Conocimiento) -> Wisdom (Sabiduría)."
+  },
+  {
+    category: "06 · Teoría de la Información",
+    prompt: "¿Cuál es la diferencia entre un Binit (Binary Digit) y un Bit de información?",
+    options: [
+      "El binit es la unidad de almacenamiento físico (0 ó 1); el bit es la medida matemática de incertidumbre reducida.",
+      "Son idénticos en todos los casos teóricos y prácticos.",
+      "El binit mide la frecuencia y el bit el voltaje.",
+      "Un binit equivale siempre a 8 bits."
+    ],
+    correct: 0,
+    explanation: "Binit es el dígito o celda física binaria. Bit es la cantidad abstracta de información (solo coinciden numéricamente si P(0)=P(1)=0.5)."
+  },
+  {
+    category: "06 · Teoría de la Información",
+    prompt: "Para dos sucesos independientes A y B, ¿cómo se calcula la información conjunta I(A, B)?",
+    options: [
+      "Multiplicando sus informaciones: I(A) · I(B)",
+      "Sumando sus autoinformaciones individuales: I(A, B) = I(A) + I(B)",
+      "Restando la entropía del canal.",
+      "Dividiendo I(A) por I(B)."
+    ],
+    correct: 1,
+    explanation: "Como las probabilidades independientes se multiplican (P(A∩B)=P(A)·P(B)), los logaritmos se suman: I(A,B) = I(A) + I(B)."
+  },
+  {
+    category: "06 · Teoría de la Información",
+    prompt: "¿Qué ventaja y qué costo principal tiene agregar redundancia a un mensaje en una red de datos?",
+    options: [
+      "Ventaja: elimina el ruido del ambiente. Costo: aumenta el voltaje.",
+      "Ventaja: permite detectar y corregir errores. Costo: consume más ancho de banda y tiempo de transmisión.",
+      "Ventaja: reduce el tamaño del archivo. Costo: disminuye la velocidad.",
+      "No tiene ventajas, la redundancia siempre es perjudicial."
+    ],
+    correct: 1,
+    explanation: "La redundancia protege los datos contra errores en canales ruidosos, pero agrega sobrecarga (overhead) de transmisión."
+  },
+  {
+    category: "06 · Teoría de la Información",
+    prompt: "¿Qué caracteriza a una fuente de información 'con memoria'?",
+    options: [
+      "Que almacena los datos en un disco rígido magnético.",
+      "Que la probabilidad de emitir un símbolo depende de los símbolos emitidos previamente (ej. el lenguaje humano).",
+      "Que nunca repite ningún símbolo.",
+      "Que no genera entropía."
+    ],
+    correct: 1,
+    explanation: "En fuentes con memoria (cadenas de Markov / texto), el pasado condiciona la probabilidad del siguiente símbolo (ej. tras 'q' casi seguro sigue 'u')."
+  },
+
+  // --- MÓDULO 07: TELEFONÍA CELULAR Y REDES MÓVILES ---
+  {
     category: "07 · Telefonía Celular",
     prompt: "Al comparar potencias recibidas en telefonía móvil medidas en dBm, ¿cuál de las siguientes representa la mejor señal?",
     options: [
       "-110 dBm",
       "-95 dBm",
-      "-65 dBm",
+      "-65 dBm (al ser menos negativo, representa una potencia significativamente mayor)",
       "-1 dBm"
     ],
     correct: 2,
-    explanation: "Al ser números negativos, -65 dBm es mayor que -95 dBm o -110 dBm (está más cerca de 0 dBm = 1 mW). Indica un nivel de potencia recibida mucho más fuerte. (-1 dBm no es un nivel típico de recepción de móvil, -65 dBm es excelente señal)."
+    explanation: "Al ser números negativos, -65 dBm es mucho mayor que -95 dBm o -110 dBm (está más cerca de 0 dBm = 1 mW). Indica un nivel de potencia recibida excelente."
+  },
+  {
+    category: "07 · Telefonía Celular",
+    prompt: "¿A qué potencia física en milivatios equivale exactamente una medición de 0 dBm?",
+    options: [
+      "0 Watts.",
+      "1 milivatio (1 mW).",
+      "10 Watts.",
+      "0.1 microvatios."
+    ],
+    correct: 1,
+    explanation: "Por definición: P(dBm) = 10 · log₁₀(P / 1 mW). Cuando P = 1 mW, log₁₀(1) = 0 dBm."
   },
   {
     category: "07 · Telefonía Celular",
@@ -689,6 +1440,18 @@ const QUIZ_QUESTIONS = [
   },
   {
     category: "07 · Telefonía Celular",
+    prompt: "¿Cuáles son las tres etapas secuenciales del proceso de Handover en una red celular?",
+    options: [
+      "Marcación, Conexión y Facturación.",
+      "Medición (por el móvil), Decisión (por la red) y Ejecución (conmutación de canal).",
+      "Autenticación, Cifrado y Roaming.",
+      "Modulación, Demodulación y Amplificación."
+    ],
+    correct: 1,
+    explanation: "El teléfono mide periódicamente la señal, la red evalúa los umbrales para decidir el traspaso, y finalmente ejecuta la conmutación sin cortar la llamada."
+  },
+  {
+    category: "07 · Telefonía Celular",
     prompt: "¿Cómo se distingue un IMEI de un IMSI en las redes móviles?",
     options: [
       "El IMEI identifica al usuario y el IMSI al teléfono.",
@@ -698,6 +1461,78 @@ const QUIZ_QUESTIONS = [
     ],
     correct: 1,
     explanation: "IMEI = Identificador físico del equipo (hardware celular). IMSI = Identificador único del abonado en la tarjeta SIM."
+  },
+  {
+    category: "07 · Telefonía Celular",
+    prompt: "¿Qué es el número MSISDN en telefonía?",
+    options: [
+      "El código secreto de encriptación 4G.",
+      "El número telefónico público asignado a la línea que los usuarios marcan para llamar.",
+      "La dirección IP fija del nodo de conmutación.",
+      "El identificador de sector de la celda."
+    ],
+    correct: 1,
+    explanation: "MSISDN (Mobile Station International Subscriber Directory Number) es el número telefónico público convencional (+54 9...)."
+  },
+  {
+    category: "07 · Telefonía Celular",
+    prompt: "¿Por qué los hexágonos utilizados en la teoría de celdas no representan los límites reales de cobertura?",
+    options: [
+      "Porque las antenas no pueden emitir ondas geométricas.",
+      "Porque el relieve del terreno, edificios y vegetación provocan atenuaciones irregulares, creando bordes amorfos y solapamientos.",
+      "Porque las celdas siempre son cuadradas por norma internacional.",
+      "Porque los operadores prefieren los círculos concéntricos."
+    ],
+    correct: 1,
+    explanation: "El hexágono es un modelo matemático de teselación ideal. En la vida real, las ondas sufren difracción y desvanecimiento irregular."
+  },
+  {
+    category: "07 · Telefonía Celular",
+    prompt: "¿Qué fenómeno provoca que una onda de radio emitida por una antena llegue al celular desfasada en múltiples rayos?",
+    options: [
+      "La superconductividad del aire.",
+      "La propagación por Multitrayectoria (Multipath) debido a rebotes en edificios y suelo.",
+      "La modulación digital QAM.",
+      "El protocolo TCP/IP."
+    ],
+    correct: 1,
+    explanation: "Los edificios y el suelo reflejan la señal, haciendo que múltiples copias viajen por distintos caminos y distancias hasta la antena."
+  },
+  {
+    category: "07 · Telefonía Celular",
+    prompt: "¿Cuál es la diferencia conceptual entre Ruido e Interferencia en telecomunicaciones?",
+    options: [
+      "El ruido es de origen natural/térmico aleatorio; la interferencia es provocada por otras emisiones humanas artificiales.",
+      "La interferencia solo ocurre en satélites y el ruido en cables.",
+      "El ruido aumenta la velocidad de conexión y la interferencia la disminuye.",
+      "No existe ninguna diferencia; son la misma perturbación física."
+    ],
+    correct: 0,
+    explanation: "Ruido = fondo térmico y natural no deseado. Interferencia = emisiones artificiales en frecuencias compartidas o canales contiguos."
+  },
+  {
+    category: "07 · Telefonía Celular",
+    prompt: "¿Qué generación celular introdujo por primera vez una arquitectura unificada 'Todo-IP' basada exclusivamente en paquetes?",
+    options: [
+      "1G",
+      "2G (GSM)",
+      "3G (UMTS)",
+      "4G (LTE)"
+    ],
+    correct: 3,
+    explanation: "4G LTE eliminó por completo la conmutación de circuitos tradicional, migrando toda la red (voz y datos) a conmutación de paquetes IP pura."
+  },
+  {
+    category: "07 · Telefonía Celular",
+    prompt: "En un registro de tráfico de red móvil (CDR), ¿por qué es crítico validar la correlación horaria y de celda (Cell ID)?",
+    options: [
+      "Para que el teléfono gaste menos batería.",
+      "Para garantizar consistencia técnica y descartar eventos anómalos o clonaciones de dispositivos en auditorías.",
+      "Para cambiar automáticamente la contraseña del usuario.",
+      "Para reiniciar la estación base a medianoche."
+    ],
+    correct: 1,
+    explanation: "La correlación de hora, duración y Cell ID permite reconstruir con precisión forense y técnica la trayectoria y eventos reales cursados por la red."
   }
 ];
 
@@ -712,6 +1547,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFlashcardsEngine();
   initQuizSimulator();
   initSmithCalculator();
+  initPracticosSection();
   initPhotoModal();
 });
 
@@ -743,7 +1579,7 @@ function initTheme() {
 }
 
 // =============================================================================
-// 2. NAVEGACIÓN ENTRE MODOS DE ESTUDIO (TABS)
+// 2. NAVEGACIÓN ENTRE MODOS DE ESTUDIO (6 TABS)
 // =============================================================================
 function initStudyNav() {
   const navPills = document.querySelectorAll(".nav-pill");
@@ -759,7 +1595,7 @@ function initStudyNav() {
       const targetPane = document.getElementById(targetId);
       if (targetPane) {
         targetPane.classList.add("active");
-        window.scrollTo({ top: 180, behavior: 'smooth' });
+        window.scrollTo({ top: 160, behavior: 'smooth' });
       }
     });
   });
@@ -778,7 +1614,6 @@ function renderGuideQuestions(filterMod = "all", searchTerm = "") {
   STUDY_MODULES.forEach(mod => {
     if (filterMod !== "all" && mod.id !== filterMod) return;
 
-    // Filtrar preguntas por texto de búsqueda
     const matchingQuestions = mod.questions.filter(item => {
       if (!searchTerm) return true;
       const term = searchTerm.toLowerCase();
@@ -799,12 +1634,11 @@ function renderGuideQuestions(filterMod = "all", searchTerm = "") {
       </h3>
     `;
 
-    matchingQuestions.forEach((item, idx) => {
+    matchingQuestions.forEach((item) => {
       const card = document.createElement("div");
       card.className = "q-card";
       card.id = `q-${item.id}`;
 
-      // Formatear saltos de línea en la respuesta
       const formattedAns = escapeHtml(item.ans).replace(/\n/g, "<br>");
 
       card.innerHTML = `
@@ -835,7 +1669,6 @@ function renderGuideQuestions(filterMod = "all", searchTerm = "") {
         </div>
       `;
 
-      // Toggle click
       const header = card.querySelector(".q-card-header");
       header.addEventListener("click", () => {
         card.classList.toggle("open");
@@ -849,8 +1682,8 @@ function renderGuideQuestions(filterMod = "all", searchTerm = "") {
 
   if (totalRendered === 0) {
     container.innerHTML = `
-      <div class="card-clean" style="text-align:center; padding: 3rem;">
-        <p style="color: var(--text-muted); font-size: 1.1rem;">No se encontraron preguntas que coincidan con "${escapeHtml(searchTerm)}".</p>
+      <div class="card-clean" style="text-align:center; padding: 2.5rem 1rem;">
+        <p style="color: var(--text-muted); font-size: 1rem;">No se encontraron preguntas que coincidan con "${escapeHtml(searchTerm)}".</p>
       </div>
     `;
   }
@@ -913,15 +1746,11 @@ function initFlashcardsEngine() {
   if (btnFlip) btnFlip.addEventListener("click", flipCard);
 
   if (btnNext) {
-    btnNext.addEventListener("click", () => {
-      navigateCard(1);
-    });
+    btnNext.addEventListener("click", () => navigateCard(1));
   }
 
   if (btnPrev) {
-    btnPrev.addEventListener("click", () => {
-      navigateCard(-1);
-    });
+    btnPrev.addEventListener("click", () => navigateCard(-1));
   }
 
   if (btnMastered) {
@@ -948,7 +1777,6 @@ function initFlashcardsEngine() {
     });
   }
 
-  // Teclas rápidas: Espacio para girar, Flechas para navegar
   document.addEventListener("keydown", (e) => {
     const paneFlashcards = document.getElementById("pane-flashcards");
     if (!paneFlashcards || !paneFlashcards.classList.contains("active")) return;
@@ -1028,7 +1856,7 @@ function updateMasteredCounter() {
 }
 
 // =============================================================================
-// 5. MOTOR DEL SIMULADOR DE EXAMEN PARCIAL (QUIZ)
+// 5. MOTOR DEL SIMULADOR DE EXAMEN PARCIAL (QUIZ CON 50+ PREGUNTAS ALEATORIAS)
 // =============================================================================
 let currentQuizQuestions = [];
 let quizCurrentIndex = 0;
@@ -1047,7 +1875,7 @@ function initQuizSimulator() {
 }
 
 function startNewQuiz() {
-  // Mezclar preguntas y elegir 10
+  // Mezclar el banco ampliado de más de 50 preguntas y seleccionar 10
   const shuffled = [...QUIZ_QUESTIONS].sort(() => 0.5 - Math.random());
   currentQuizQuestions = shuffled.slice(0, 10);
   quizCurrentIndex = 0;
@@ -1176,13 +2004,9 @@ function initSmithCalculator() {
     const R = parseFloat(inputR.value) || 50;
     const X = parseFloat(inputX.value) || 0;
 
-    // 1. Impedancia normalizada z = r + jx
     const r = R / Z0;
     const x = X / Z0;
 
-    // 2. Coeficiente de reflexión Γ = (z - 1)/(z + 1)
-    // z - 1 = (r - 1) + jx
-    // z + 1 = (r + 1) + jx
     const num_re = r - 1;
     const num_im = x;
     const den_re = r + 1;
@@ -1194,26 +2018,22 @@ function initSmithCalculator() {
 
     const gamma_mag = Math.sqrt(gamma_re * gamma_re + gamma_im * gamma_im);
 
-    // 3. ROE / VSWR = (1 + |Γ|) / (1 - |Γ|)
     let roe = 1;
     if (gamma_mag >= 0.9999) {
-      roe = 99.9; // Casi infinito
+      roe = 99.9;
     } else {
       roe = (1 + gamma_mag) / (1 - gamma_mag);
     }
 
-    // 4. Return Loss (RL) = -20 * log10(|Γ|)
     let rl = 0;
     if (gamma_mag <= 0.0001) {
-      rl = 50; // Prácticamente infinita atenuación
+      rl = 50;
     } else {
       rl = -20 * Math.log10(gamma_mag);
     }
 
-    // 5. Potencia reflejada = |Γ|² * 100%
     const p_ref = gamma_mag * gamma_mag * 100;
 
-    // Actualizar panel de texto
     const xSign = x >= 0 ? "+" : "-";
     document.getElementById("outZnorm").textContent = `${r.toFixed(2)} ${xSign} j${Math.abs(x).toFixed(2)}`;
     
@@ -1242,10 +2062,6 @@ function initSmithCalculator() {
       outDiag.className = "calc-val text-danger";
     }
 
-    // Actualizar SVG de Smith
-    // Las coordenadas en SVG de Smith corresponden directamente a la parte real e imaginaria de Γ
-    // Nótese que en SVG el eje Y positivo va hacia abajo, mientras que en Smith +jx va hacia arriba
-    // Por ende: SVG_X = gamma_re, SVG_Y = -gamma_im
     const ptGroup = document.getElementById("smithPointGroup");
     const vswrCircle = document.getElementById("smithVswrCircle");
     const statusText = document.getElementById("smithPlotStatus");
@@ -1264,12 +2080,133 @@ function initSmithCalculator() {
   }
 
   if (btnCalc) btnCalc.addEventListener("click", calculateAndPlot);
-  // Ejecutar inicial con valores del apunte (50 + j25)
   calculateAndPlot();
 }
 
 // =============================================================================
-// 7. MODAL DE FOTO DEL APUNTE ORIGINAL
+// 7. SECCIÓN DE EJERCICIOS PRÁCTICOS (TALLER RESOLUTIVO PASO A PASO)
+// =============================================================================
+let currentPracticoIndex = 0;
+let isSolutionVisible = false;
+
+function initPracticosSection() {
+  const pillsBar = document.getElementById("practicosPillsBar");
+  const btnToggle = document.getElementById("btnToggleSolution");
+  const btnPrev = document.getElementById("btnPrevPractico");
+  const btnNext = document.getElementById("btnNextPractico");
+
+  if (!pillsBar) return;
+
+  // Renderizar los 9 botones selectores
+  pillsBar.innerHTML = "";
+  PRACTICAL_EXERCISES.forEach((ex, idx) => {
+    const pill = document.createElement("button");
+    pill.className = `practico-pill-btn ${idx === 0 ? "active" : ""}`;
+    pill.textContent = `Ejer ${idx + 1}`;
+    pill.dataset.index = idx;
+    pill.addEventListener("click", () => {
+      loadPractico(idx);
+    });
+    pillsBar.appendChild(pill);
+  });
+
+  if (btnToggle) {
+    btnToggle.addEventListener("click", toggleSolution);
+  }
+
+  if (btnPrev) {
+    btnPrev.addEventListener("click", () => {
+      let newIdx = currentPracticoIndex - 1;
+      if (newIdx < 0) newIdx = PRACTICAL_EXERCISES.length - 1;
+      loadPractico(newIdx);
+    });
+  }
+
+  if (btnNext) {
+    btnNext.addEventListener("click", () => {
+      let newIdx = currentPracticoIndex + 1;
+      if (newIdx >= PRACTICAL_EXERCISES.length) newIdx = 0;
+      loadPractico(newIdx);
+    });
+  }
+
+  // Cargar el primer ejercicio
+  loadPractico(0);
+}
+
+function loadPractico(index) {
+  currentPracticoIndex = index;
+  isSolutionVisible = false;
+
+  const ex = PRACTICAL_EXERCISES[index];
+  if (!ex) return;
+
+  // Actualizar selector activo
+  const allPills = document.querySelectorAll(".practico-pill-btn");
+  allPills.forEach((p, i) => {
+    p.classList.toggle("active", i === index);
+  });
+
+  // Contador
+  const counter = document.getElementById("practicosCounter");
+  if (counter) counter.textContent = `Ejercicio ${index + 1} de ${PRACTICAL_EXERCISES.length}`;
+
+  // Título y metadatos
+  document.getElementById("practicoTopicBadge").textContent = ex.topic;
+  document.getElementById("practicoSourceBadge").textContent = ex.source;
+  document.getElementById("practicoTitle").textContent = ex.title;
+
+  // Enunciado
+  document.getElementById("practicoStatement").innerHTML = ex.statement;
+
+  // Resetear solucionario a oculto
+  const solBox = document.getElementById("practicoSolutionBox");
+  const iconSpan = document.getElementById("btnSolutionIcon");
+  const textSpan = document.getElementById("btnSolutionText");
+
+  solBox.style.display = "none";
+  iconSpan.textContent = "👁️";
+  textSpan.textContent = "Ver Solución Paso a Paso";
+
+  // Renderizar pasos de la solución
+  const stepsContainer = document.getElementById("practicoSolutionSteps");
+  stepsContainer.innerHTML = "";
+
+  ex.steps.forEach(step => {
+    const stepEl = document.createElement("div");
+    stepEl.className = "step-card";
+    stepEl.innerHTML = `
+      <div class="step-title">${escapeHtml(step.title)}</div>
+      <div class="step-math">${escapeHtml(step.math)}</div>
+      <div class="step-explanation">${escapeHtml(step.explanation)}</div>
+    `;
+    stepsContainer.appendChild(stepEl);
+  });
+
+  document.getElementById("practicoAdviceText").textContent = ex.teacherAdvice;
+}
+
+function toggleSolution() {
+  const solBox = document.getElementById("practicoSolutionBox");
+  const iconSpan = document.getElementById("btnSolutionIcon");
+  const textSpan = document.getElementById("btnSolutionText");
+
+  isSolutionVisible = !isSolutionVisible;
+
+  if (isSolutionVisible) {
+    solBox.style.display = "block";
+    iconSpan.textContent = "🙈";
+    textSpan.textContent = "Ocultar Solución";
+    solBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } else {
+    solBox.style.display = "none";
+    iconSpan.textContent = "👁️";
+    textSpan.textContent = "Ver Solución Paso a Paso";
+  }
+}
+
+// =============================================================================
+// 8. MODAL DE FOTO DEL APUNTE ORIGINAL
 // =============================================================================
 function initPhotoModal() {
   const modal = document.getElementById("photoModal");
